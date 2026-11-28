@@ -46,7 +46,7 @@ impl LanguageServer for Backend {
         let document = params.text_document;
         if document.language_id == MANGLUA_LANGUAGE_ID {
             DOCUMENTS
-                .add(document.uri, document.text, document.version)
+                .add(document.uri, document.text.as_str(), document.version)
                 .await;
         }
     }

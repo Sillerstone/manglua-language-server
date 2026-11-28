@@ -1,50 +1,13 @@
+use ropey::Rope;
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
 use tokio::sync::RwLock;
-use tower_lsp_server::ls_types::{Range, TextDocumentContentChangeEvent, Uri};
+use tower_lsp_server::ls_types::{TextDocumentContentChangeEvent, Uri};
+use tracing::info;
 
 pub struct Document {
-    pub content: String,
+    pub content: Rope,
     version: i32,
-}
-
-impl Document {
-    fn resolve_range(&self, range: Range) -> (usize, usize) {
-        let mut start_found = false;
-        let mut end_found = false;
-        let mut start_idx = 0;
-        let mut end_idx = 0;
-        let mut current_line = 0;
-        let mut current_line_idx = 0;
-        for (i, char) in self.content.char_indices() {
-            if current_line == range.start.line {
-                start_idx = current_line_idx + range.start.character as usize;
-                start_found = true;
-            }
-            if current_line == range.end.line {
-                end_idx = current_line_idx + range.end.character as usize;
-                end_found = true;
-            }
-            if start_found && end_found {
-                break;
-            }
-
-            if char == '\n' {
-                current_line += 1;
-                current_line_idx = i + 1;
-            }
-        }
-
-        if start_idx == 0 && current_line == range.start.line {
-            let idx = self.content.len();
-            return (idx, idx);
-        }
-        if end_idx == 0 && current_line == range.end.line {
-            let idx = self.content.len();
-            return (start_idx, idx);
-        }
-        (start_idx, end_idx)
-    }
 }
 
 pub struct Documents {
@@ -52,9 +15,15 @@ pub struct Documents {
 }
 
 impl Documents {
-    pub async fn add(&self, uri: Uri, content: String, version: i32) {
+    pub async fn add(&self, uri: Uri, content: &str, version: i32) {
         let mut documents = self.documents.write().await;
-        documents.insert(uri, Document { content, version });
+        documents.insert(
+            uri,
+            Document {
+                content: Rope::from_str(content),
+                version,
+            },
+        );
     }
 
     pub async fn update_partially(
@@ -68,15 +37,26 @@ impl Documents {
             document.version = version;
             for change in changes {
                 if let Some(range) = change.range {
-                    let range = document.resolve_range(range);
-                    document
-                        .content
-                        .replace_range(range.0..range.1, change.text.as_str());
+                    let content = &mut document.content;
+
+                    let start_line = content.line(range.start.line as usize);
+                    let start_idx = content.line_to_char(range.start.line as usize)
+                        + start_line.utf16_cu_to_char(range.start.character as usize);
+
+                    let end_line = content.line(range.end.line as usize);
+                    let end_idx = content.line_to_char(range.end.line as usize)
+                        + end_line.utf16_cu_to_char(range.end.character as usize);
+
+                    content.remove(start_idx..end_idx);
+                    if !change.text.is_empty() {
+                        content.insert(start_idx, change.text.as_str());
+                    }
                 }
             }
+            info!("{}", document.content);
         }
     }
-    
+
     pub async fn remove(&self, uri: &Uri) {
         let mut documents = self.documents.write().await;
         documents.remove(uri);
