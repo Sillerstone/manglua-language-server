@@ -1,12 +1,14 @@
+use crate::parser::PARSER;
 use ropey::Rope;
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
 use tokio::sync::RwLock;
 use tower_lsp_server::ls_types::{TextDocumentContentChangeEvent, Uri};
-use tracing::info;
+use tree_sitter::{InputEdit, Point, Tree};
 
-pub struct Document {
-    pub content: Rope,
+struct Document {
+    content: Rope,
+    tree: Tree,
     version: i32,
 }
 
@@ -21,6 +23,7 @@ impl Documents {
             uri,
             Document {
                 content: Rope::from_str(content),
+                tree: PARSER.lock().await.parse(content, None).await,
                 version,
             },
         );
@@ -51,9 +54,40 @@ impl Documents {
                     if !change.text.is_empty() {
                         content.insert(start_idx, change.text.as_str());
                     }
+
+                    let start_idx_bytes = content.char_to_byte(start_idx);
+                    let new_end_position = Point::new(
+                        range.end.line as usize
+                            + change
+                                .text
+                                .chars()
+                                .into_iter()
+                                .filter(|char| char.eq(&'\n'))
+                                .count(),
+                        change.text.len(),
+                    );
+                    document.tree.edit(&InputEdit {
+                        start_byte: start_idx_bytes,
+                        old_end_byte: content.char_to_byte(end_idx),
+                        new_end_byte: start_idx_bytes + change.text.len(),
+                        start_position: Point::new(
+                            range.start.line as usize,
+                            range.start.character as usize,
+                        ),
+                        old_end_position: Point::new(
+                            range.end.line as usize,
+                            range.end.character as usize,
+                        ),
+                        new_end_position,
+                    });
                 }
             }
-            info!("{}", document.content);
+
+            document.tree = PARSER
+                .lock()
+                .await
+                .parse(document.content.to_string().as_str(), Some(&document.tree))
+                .await;
         }
     }
 

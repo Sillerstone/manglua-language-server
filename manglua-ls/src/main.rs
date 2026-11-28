@@ -1,5 +1,6 @@
 mod protocol;
 mod documents;
+mod parser;
 
 use tower_lsp_server::{LspService, Server};
 use tracing_subscriber::{EnvFilter, fmt};
