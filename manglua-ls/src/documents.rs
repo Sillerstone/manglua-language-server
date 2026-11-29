@@ -5,7 +5,7 @@ use std::sync::{Arc, LazyLock};
 use tokio::sync::RwLock;
 use tower_lsp_server::ls_types::{TextDocumentContentChangeEvent, Uri};
 use tracing::info;
-use tree_sitter::{InputEdit, Node, Point, Query, QueryCursor, StreamingIterator, Tree};
+use tree_sitter::{InputEdit, Point, Tree};
 
 struct Document {
     content: Rope,
@@ -51,9 +51,16 @@ impl Documents {
                     let end_idx = content.line_to_char(range.end.line as usize)
                         + end_line.utf16_cu_to_char(range.end.character as usize);
 
-                    content.remove(start_idx..end_idx);
-                    if !change.text.is_empty() {
-                        content.insert(start_idx, change.text.as_str());
+                    let old_end_byte = content.char_to_byte(end_idx);
+
+                    let content_length = content.len_chars();
+                    if start_idx == content_length {
+                        content.append(Rope::from_str(change.text.as_str()));
+                    } else {
+                        content.remove(start_idx..end_idx);
+                        if !change.text.is_empty() {
+                            content.insert(start_idx, change.text.as_str());
+                        }
                     }
 
                     let start_idx_bytes = content.char_to_byte(start_idx);
@@ -69,7 +76,7 @@ impl Documents {
                     );
                     document.tree.edit(&InputEdit {
                         start_byte: start_idx_bytes,
-                        old_end_byte: content.char_to_byte(end_idx),
+                        old_end_byte,
                         new_end_byte: start_idx_bytes + change.text.len(),
                         start_position: Point::new(
                             range.start.line as usize,
