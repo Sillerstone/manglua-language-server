@@ -24,7 +24,7 @@ const list_seq = (rule, separator, trailing_separator = false) =>
 const optional_block = ($) => alias(optional($._block), $.block);
 
 // namelist ::= Name {',' Name}
-const name_list = ($) => list_seq(field('name', $.identifier), ',');
+const name_list = ($) => list_seq(seq(field('name', $.identifier), optional($._type_annotation)), ',');
 
 export default grammar({
     name: 'manglua',
@@ -303,6 +303,7 @@ export default grammar({
                 list_seq(
                     seq(
                         field('name', $.identifier),
+                        optional($._type_annotation),
                         optional(field('attribute', alias($._attrib, $.attribute)))
                     ),
                     ','
@@ -459,6 +460,7 @@ export default grammar({
         _function_body: ($) =>
             seq(
                 field('parameters', $.parameters),
+                optional($._type_annotation),
                 field('body', optional_block($)),
                 'end'
             ),
@@ -472,7 +474,7 @@ export default grammar({
             ),
         // varargparam ::= ‘...’ [Name]
         _vararg_parameter: ($) =>
-            seq($.vararg_expression, optional(field('name', $.identifier))),
+            seq($.vararg_expression, optional(seq(field('name', $.identifier), optional($._type_annotation)))),
 
         // prefixexp ::= var | functioncall | '(' exp ')'
         _prefix_expression: ($) =>
@@ -624,5 +626,7 @@ export default grammar({
 
         // only `global` for now
         _contextual_keyword: (_) => 'global',
+
+        _type_annotation: ($) => seq(':', field('type', $.identifier)),
     },
 });
