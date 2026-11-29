@@ -1,10 +1,13 @@
-mod protocol;
 mod documents;
 mod parser;
+mod protocol;
 
+use crate::protocol::Backend;
 use tower_lsp_server::{LspService, Server};
 use tracing_subscriber::{EnvFilter, fmt};
-use crate::protocol::Backend;
+
+pub const MANGLUA_LANGUAGE_DISPLAY_NAME: &str = "MangLua";
+pub const MANGLUA_LANGUAGE_ID: &str = "manglua";
 
 fn init_logging() {
     let directives = if cfg!(debug_assertions) {

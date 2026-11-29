@@ -1,14 +1,13 @@
 use crate::documents::DOCUMENTS;
+use crate::{MANGLUA_LANGUAGE_DISPLAY_NAME, MANGLUA_LANGUAGE_ID};
 use tower_lsp_server::ls_types::{
     CompletionItem, CompletionOptions, CompletionParams, CompletionResponse,
     DidChangeTextDocumentParams, DidCloseTextDocumentParams, DidOpenTextDocumentParams, Hover,
     HoverContents, HoverParams, HoverProviderCapability, InitializeParams, InitializeResult,
-    InitializedParams, MarkedString, MessageType, ServerCapabilities, TextDocumentSyncCapability,
-    TextDocumentSyncKind,
+    InitializedParams, MarkedString, MessageType, ServerCapabilities, ServerInfo,
+    TextDocumentSyncCapability, TextDocumentSyncKind,
 };
 use tower_lsp_server::{Client, LanguageServer};
-
-pub const MANGLUA_LANGUAGE_ID: &str = "manglua";
 
 #[derive(Debug)]
 pub struct Backend {
@@ -21,6 +20,13 @@ impl LanguageServer for Backend {
         _: InitializeParams,
     ) -> tower_lsp_server::jsonrpc::Result<InitializeResult> {
         Ok(InitializeResult {
+            server_info: Some(ServerInfo {
+                name: format!(
+                    "{} ({}) language server",
+                    MANGLUA_LANGUAGE_DISPLAY_NAME, MANGLUA_LANGUAGE_ID
+                ),
+                version: Some(env!("CARGO_PKG_VERSION").to_owned()),
+            }),
             capabilities: ServerCapabilities {
                 hover_provider: Some(HoverProviderCapability::Simple(true)),
                 text_document_sync: Some(TextDocumentSyncCapability::Kind(
