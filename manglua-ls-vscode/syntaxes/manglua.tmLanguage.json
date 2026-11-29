@@ -22,76 +22,136 @@
     },
     {
       "patterns": [
-        { "include": "#type-declarations" }
+        {
+          "include": "#type-declarations"
+        }
       ],
       "repository": {
         "type-declarations": {
           "patterns": [
-            { "include": "#interface-block" },
-            { "include": "#class-block" },
-            { "include": "#enum-block" }
+            {
+              "include": "#interface-block"
+            },
+            {
+              "include": "#class-block"
+            },
+            {
+              "include": "#enum-block"
+            }
           ]
         },
         "interface-block": {
           "name": "meta.interface.manglua",
           "begin": "^[ \\t]*(interface)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "beginCaptures": {
-            "1": { "name": "keyword.control.manglua" },
-            "2": { "name": "entity.name.type.interface.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            },
+            "2": {
+              "name": "entity.name.type.interface.manglua"
+            }
           },
           "end": "^[ \\t]*\\b(end)\\b",
           "endCaptures": {
-            "1": { "name": "keyword.control.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            }
           },
           "patterns": [
-            { "include": "#comment" },
-            { "include": "#type-generics" },
-            { "include": "#type-inheritance" },
-            { "include": "#class-field-or-property" },
-            { "include": "#member-signature" },
-            { "include": "$self" }
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#type-generics"
+            },
+            {
+              "include": "#type-inheritance"
+            },
+            {
+              "include": "#class-field-or-property"
+            },
+            {
+              "include": "#member-signature"
+            },
+            {
+              "include": "$self"
+            }
           ]
         },
         "class-block": {
           "name": "meta.class.manglua",
           "begin": "^[ \\t]*(class)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "beginCaptures": {
-            "1": { "name": "keyword.control.manglua" },
-            "2": { "name": "entity.name.class.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            },
+            "2": {
+              "name": "entity.name.class.manglua"
+            }
           },
           "end": "^[ \\t]*\\b(end)\\b",
           "endCaptures": {
-            "1": { "name": "keyword.control.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            }
           },
           "patterns": [
-            { "include": "#comment" },
-            { "include": "#type-generics" },
-            { "include": "#type-inheritance" },
-            { "include": "#class-field-or-property" },
-            { "include": "#member-signature" },
-            { "include": "$self" }
+            {
+              "include": "#comment"
+            },
+            {
+              "include": "#type-generics"
+            },
+            {
+              "include": "#type-inheritance"
+            },
+            {
+              "include": "#class-field-or-property"
+            },
+            {
+              "include": "#member-signature"
+            },
+            {
+              "include": "$self"
+            }
           ]
         },
         "enum-block": {
           "name": "meta.enum.manglua",
           "begin": "^[ \\t]*(enum)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "beginCaptures": {
-            "1": { "name": "keyword.control.manglua" },
-            "2": { "name": "entity.name.type.enum.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            },
+            "2": {
+              "name": "entity.name.type.enum.manglua"
+            }
           },
           "end": "^[ \\t]*\\b(end)\\b",
           "endCaptures": {
-            "1": { "name": "keyword.control.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            }
           },
           "patterns": [
-            { "include": "#comment" },
+            {
+              "include": "#comment"
+            },
             {
               "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\b(?:\\s*(=)\\s*([^,\\n]+))?(,)?",
               "captures": {
-                "1": { "name": "constant.other.enum.manglua" },
-                "2": { "name": "keyword.operator.assignment.manglua" },
-                "3": { "name": "constant.numeric.manglua" },
-                "4": { "name": "punctuation.separator.comma.manglua" }
+                "1": {
+                  "name": "constant.other.enum.manglua"
+                },
+                "2": {
+                  "name": "keyword.operator.assignment.manglua"
+                },
+                "3": {
+                  "name": "constant.numeric.manglua"
+                },
+                "4": {
+                  "name": "punctuation.separator.comma.manglua"
+                }
               }
             }
           ]
@@ -99,11 +159,15 @@
         "type-generics": {
           "begin": "(<)",
           "beginCaptures": {
-            "1": { "name": "punctuation.definition.typeparameters.begin.manglua" }
+            "1": {
+              "name": "punctuation.definition.typeparameters.begin.manglua"
+            }
           },
           "end": "(>)",
           "endCaptures": {
-            "1": { "name": "punctuation.definition.typeparameters.end.manglua" }
+            "1": {
+              "name": "punctuation.definition.typeparameters.end.manglua"
+            }
           },
           "patterns": [
             {
@@ -119,25 +183,39 @@
         "type-inheritance": {
           "match": "\\b(implements|extends)\\b\\s+([A-Za-z_][A-Za-z0-9_.,\\s]*?)(?=\\s*(?:<|--|$))",
           "captures": {
-            "1": { "name": "keyword.control.manglua" },
-            "2": { "name": "entity.other.inherited-class.manglua" }
+            "1": {
+              "name": "keyword.control.manglua"
+            },
+            "2": {
+              "name": "entity.other.inherited-class.manglua"
+            }
           }
         },
         "class-field-or-property": {
           "begin": "^[ \\t]*(?:(public|private|protected|property|static|readonly)\\s+)+([A-Za-z_][A-Za-z0-9_]*)\\s*(:)",
           "beginCaptures": {
-            "1": { "name": "storage.modifier.manglua" },
-            "2": { "name": "variable.other.property.manglua" },
-            "3": { "name": "punctuation.separator.type.manglua" }
+            "1": {
+              "name": "storage.modifier.manglua"
+            },
+            "2": {
+              "name": "variable.other.property.manglua"
+            },
+            "3": {
+              "name": "punctuation.separator.type.manglua"
+            }
           },
           "end": "$",
           "patterns": [
-            { "include": "#comment" },
+            {
+              "include": "#comment"
+            },
             {
               "match": "=",
               "name": "keyword.operator.assignment.manglua"
             },
-            { "include": "#string" },
+            {
+              "include": "#string"
+            },
             {
               "match": "\\b\\d+(?:\\.\\d+)?\\b",
               "name": "constant.numeric.manglua"
@@ -152,30 +230,48 @@
           "name": "meta.function.manglua",
           "begin": "^[ \\t]*(?:(public|private|protected|static|virtual|override|abstract)\\s+)*(function)\\b\\s+([A-Za-z_][A-Za-z0-9_]*)",
           "beginCaptures": {
-            "1": { "name": "storage.modifier.manglua" },
-            "2": { "name": "keyword.control.manglua" },
-            "3": { "name": "entity.name.function.manglua" }
+            "1": {
+              "name": "storage.modifier.manglua"
+            },
+            "2": {
+              "name": "keyword.control.manglua"
+            },
+            "3": {
+              "name": "entity.name.function.manglua"
+            }
           },
           "end": "(?=[\\n#])",
           "patterns": [
-            { "include": "#comment" },
+            {
+              "include": "#comment"
+            },
             {
               "begin": "(\\()",
               "beginCaptures": {
-                "1": { "name": "punctuation.definition.parameters.begin.manglua" }
+                "1": {
+                  "name": "punctuation.definition.parameters.begin.manglua"
+                }
               },
               "end": "(\\))",
               "endCaptures": {
-                "1": { "name": "punctuation.definition.parameters.finish.manglua" }
+                "1": {
+                  "name": "punctuation.definition.parameters.finish.manglua"
+                }
               },
               "name": "meta.parameter.manglua",
               "patterns": [
-                { "include": "#comment" },
+                {
+                  "include": "#comment"
+                },
                 {
                   "match": "(\\.{3})\\s*([a-zA-Z_][a-zA-Z0-9_]*)",
                   "captures": {
-                    "1": { "name": "constant.language.manglua" },
-                    "2": { "name": "variable.parameter.function.manglua" }
+                    "1": {
+                      "name": "constant.language.manglua"
+                    },
+                    "2": {
+                      "name": "variable.parameter.function.manglua"
+                    }
                   }
                 },
                 {
@@ -189,11 +285,15 @@
                 {
                   "begin": ":",
                   "beginCaptures": {
-                    "0": { "name": "punctuation.separator.arguments.manglua" }
+                    "0": {
+                      "name": "punctuation.separator.arguments.manglua"
+                    }
                   },
                   "end": "(?=[\\),])",
                   "patterns": [
-                    { "include": "#emmydoc.type" }
+                    {
+                      "include": "#emmydoc.type"
+                    }
                   ]
                 }
               ]
@@ -201,11 +301,15 @@
             {
               "begin": "(?<=\\))\\s*(:)",
               "beginCaptures": {
-                "1": { "name": "keyword.operator.manglua" }
+                "1": {
+                  "name": "keyword.operator.manglua"
+                }
               },
               "end": "(?=[\\n#])",
               "patterns": [
-                { "include": "#emmydoc.type" }
+                {
+                  "include": "#emmydoc.type"
+                }
               ]
             }
           ]
@@ -269,32 +373,62 @@
       "match": "\\b(give|import)\\s+(?:(\"[^\"]+\"|'[^']+')|([A-Za-z_][A-Za-z0-9_]*(?:[.\\/][A-Za-z0-9_]+)*))(?:\\s+(as)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
       "name": "meta.import.manglua",
       "captures": {
-        "1": { "name": "keyword.control.import.manglua" },
-        "2": { "name": "string.quoted.manglua" },
-        "3": { "name": "string.quoted.manglua" },
-        "4": { "name": "keyword.control.import.manglua" },
-        "5": { "name": "variable.other.alias.manglua" }
+        "1": {
+          "name": "keyword.control.import.manglua"
+        },
+        "2": {
+          "name": "string.quoted.manglua"
+        },
+        "3": {
+          "name": "string.quoted.manglua"
+        },
+        "4": {
+          "name": "keyword.control.import.manglua"
+        },
+        "5": {
+          "name": "variable.other.alias.manglua"
+        }
       }
     },
     {
       "name": "meta.attribute.manglua",
       "begin": "(@\\[)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(\\()",
       "beginCaptures": {
-        "1": { "name": "punctuation.definition.attribute.begin.manglua" },
-        "2": { "name": "entity.name.function.attribute.manglua" },
-        "3": { "name": "punctuation.section.parens.begin.manglua" }
+        "1": {
+          "name": "punctuation.definition.attribute.begin.manglua"
+        },
+        "2": {
+          "name": "entity.name.function.attribute.manglua"
+        },
+        "3": {
+          "name": "punctuation.section.parens.begin.manglua"
+        }
       },
       "end": "(\\))\\s*(\\])",
       "endCaptures": {
-        "1": { "name": "punctuation.section.parens.end.manglua" },
-        "2": { "name": "punctuation.definition.attribute.end.manglua" }
+        "1": {
+          "name": "punctuation.section.parens.end.manglua"
+        },
+        "2": {
+          "name": "punctuation.definition.attribute.end.manglua"
+        }
       },
       "patterns": [
-        { "include": "#attr-string" },
-        { "include": "#attr-number" },
-        { "include": "#attr-named-arg" },
-        { "include": "#attr-symbol-path" },
-        { "include": "#attr-punctuation" }
+        {
+          "include": "#attr-string"
+        },
+        {
+          "include": "#attr-number"
+        },
+        {
+          "include": "#attr-named-arg"
+        },
+        {
+          "include": "#attr-symbol-path"
+        },
+        {
+          "include": "#attr-punctuation"
+        }
       ],
       "repository": {
         "attr-string": {
@@ -315,14 +449,20 @@
         "attr-named-arg": {
           "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
           "captures": {
-            "1": { "name": "variable.parameter.attribute.manglua" },
-            "2": { "name": "keyword.operator.assignment.manglua" }
+            "1": {
+              "name": "variable.parameter.attribute.manglua"
+            },
+            "2": {
+              "name": "keyword.operator.assignment.manglua"
+            }
           }
         },
         "attr-symbol-path": {
           "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?:(::|\\.)([A-Za-z_][A-Za-z0-9_]*))*",
           "captures": {
-            "1": { "name": "entity.name.type.manglua" }
+            "1": {
+              "name": "entity.name.type.manglua"
+            }
           }
         },
         "attr-punctuation": {
@@ -505,22 +645,42 @@
       ]
     },
     {
-      "begin": "\\b(local)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*(:)",
+      "begin": "\\b(global|local)\\s+([a-zA-Z_][a-zA-Z0-9_]*)",
       "beginCaptures": {
         "1": {
-          "name": "keyword.local.manglua"
+          "name": "keyword.control.manglua"
         },
         "2": {
           "name": "entity.name.variable.manglua"
-        },
-        "3": {
-          "name": "keyword.operator.manglua"
         }
       },
       "end": "(?=[\\n#])",
       "patterns": [
         {
-          "include": "#emmydoc.type"
+          "begin": ":",
+          "beginCaptures": {
+            "0": {
+              "name": "keyword.operator.manglua"
+            }
+          },
+          "end": "(?=\\s*<|\\s*=|[\\n#])",
+          "patterns": [
+            {
+              "match": "\\b[a-zA-Z_][a-zA-Z0-9_.*\\[\\]]*\\b",
+              "name": "entity.name.type.manglua"
+            },
+            {
+              "include": "#emmydoc.type"
+            }
+          ]
+        },
+        {
+          "match": "<\\s*(const|close)\\s*>",
+          "captures": {
+            "0": {
+              "name": "storage.type.attribute.manglua"
+            }
+          }
         },
         {
           "match": "=",
