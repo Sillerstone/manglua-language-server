@@ -56,7 +56,7 @@ impl LanguageServer for Backend {
             .update_partially(
                 &params.text_document.uri,
                 params.text_document.version,
-                params.content_changes,
+                &params.content_changes,
             )
             .await;
     }
