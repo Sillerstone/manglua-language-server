@@ -10,6 +10,7 @@ tower-lsp-server = "0.23.0"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
 tree-sitter = "0.27.2"
+tree-sitter-manglua = { path = "../tree-sitter-manglua" }
 
 [profile.release]
 lto = "fat"

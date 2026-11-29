@@ -1,0 +1,32 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "manglua",
+      "camelcase": "MangLua",
+      "title": "MangLua",
+      "scope": "source.manglua",
+      "file-types": [
+        "mlua"
+      ],
+      "injection-regex": "^manglua$",
+      "class-name": "TreeSitterManglua"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "links": {
+      "repository": "https://github.com/Sillerstone/manglua-language-server"
+    }
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "java": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false,
+    "zig": false
+  }
+}
