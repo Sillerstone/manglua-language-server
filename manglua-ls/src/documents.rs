@@ -4,7 +4,8 @@ use std::collections::HashMap;
 use std::sync::{Arc, LazyLock};
 use tokio::sync::RwLock;
 use tower_lsp_server::ls_types::{TextDocumentContentChangeEvent, Uri};
-use tree_sitter::{InputEdit, Point, Tree};
+use tracing::info;
+use tree_sitter::{InputEdit, Node, Point, Query, QueryCursor, StreamingIterator, Tree};
 
 struct Document {
     content: Rope,
@@ -88,6 +89,36 @@ impl Documents {
                 .await
                 .parse(document.content.to_string().as_str(), Some(&document.tree))
                 .await;
+
+            const LUA_FUNCTIONS_QUERY: &str = r#"
+            (function_declaration
+              name: (_) @fn.name)
+            "#;
+            {
+                let query =
+                    Query::new(&tree_sitter_manglua::LANGUAGE.into(), LUA_FUNCTIONS_QUERY).unwrap();
+                let names = query.capture_names();
+                let mut cursor = QueryCursor::new();
+                let mut matches =
+                    cursor.matches(&query, document.tree.root_node(), |node: Node| {
+                        let bytes = document.content.byte_slice(node.byte_range());
+                        let chunks: Vec<&[u8]> =
+                            bytes.chunks().map(|chunk| chunk.as_bytes()).collect();
+                        chunks.into_iter()
+                    });
+                while let Some(query_match) = matches.next() {
+                    for capture in query_match.captures() {
+                        info!(
+                            "{}",
+                            document
+                                .content
+                                .byte_slice(capture.node.byte_range())
+                                .as_str()
+                                .unwrap()
+                        );
+                    }
+                }
+            }
         }
     }
 

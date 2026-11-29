@@ -17,7 +17,7 @@ impl MangLuaParser {
 pub static PARSER: LazyLock<Mutex<MangLuaParser>> = LazyLock::new(|| {
     let mut parser = Parser::new();
     parser
-        .set_language(&tree_sitter_lua::LANGUAGE.into())
+        .set_language(&tree_sitter_manglua::LANGUAGE.into())
         .expect("unable to load MangLua grammar");
     Mutex::new(MangLuaParser { parser })
 });

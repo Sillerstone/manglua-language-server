@@ -1,0 +1,18 @@
+[package]
+edition = "2024"
+name = "tree-sitter-manglua"
+version = "0.1.0"
+build = "bindings/rust/build.rs"
+include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*", "tree-sitter.json", "/LICENSE"]
+
+[lib]
+path = "bindings/rust/lib.rs"
+
+[build-dependencies]
+cc = "1.2"
+
+[dev-dependencies]
+tree-sitter = "0.27.2"
+
+[dependencies]
+tree-sitter-language = "0.1"
