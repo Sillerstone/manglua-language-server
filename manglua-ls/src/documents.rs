@@ -18,15 +18,23 @@ impl Document {
             let Some(range) = change.range else { continue };
             let content = &mut self.content;
 
-            let start_line = content.line(range.start.line as usize);
-            let start_idx = content.line_to_char(range.start.line as usize)
+            let start_line_idx = range.start.line as usize;
+            let start_line = content.line(start_line_idx);
+            let start_idx = content.line_to_char(start_line_idx)
                 + start_line.utf16_cu_to_char(range.start.character as usize);
 
-            let end_line = content.line(range.end.line as usize);
-            let end_idx = content.line_to_char(range.end.line as usize)
+            let end_line_idx = range.end.line as usize;
+            let end_line = content.line(end_line_idx);
+            let end_idx = content.line_to_char(end_line_idx)
                 + end_line.utf16_cu_to_char(range.end.character as usize);
 
+            let start_byte = content.char_to_byte(start_idx);
             let old_end_byte = content.char_to_byte(end_idx);
+
+            let start_line_byte = content.line_to_byte(start_line_idx);
+            let end_line_byte = content.line_to_byte(end_line_idx);
+            let start_position = Point::new(start_line_idx, start_byte - start_line_byte);
+            let old_end_position = Point::new(end_line_idx, old_end_byte - end_line_byte);
 
             let content_length = content.len_chars();
             if start_idx == content_length {
@@ -38,27 +46,20 @@ impl Document {
                 }
             }
 
-            let start_idx_bytes = content.char_to_byte(start_idx);
-            let new_end_position = Point::new(
-                range.end.line as usize
-                    + change
-                        .text
-                        .chars()
-                        .into_iter()
-                        .filter(|char| char.eq(&'\n'))
-                        .count(),
-                change.text.len(),
-            );
+            let newlines = change.text.matches('\n').count();
+            let new_end_row = start_position.row + newlines;
+            let new_end_col = match change.text.rsplit_once('\n') {
+                Some((_, after_nl)) => after_nl.len(),
+                None => start_position.column + change.text.len(),
+            };
+
             self.tree.edit(&InputEdit {
-                start_byte: start_idx_bytes,
+                start_byte,
                 old_end_byte,
-                new_end_byte: start_idx_bytes + change.text.len(),
-                start_position: Point::new(
-                    range.start.line as usize,
-                    range.start.character as usize,
-                ),
-                old_end_position: Point::new(range.end.line as usize, range.end.character as usize),
-                new_end_position,
+                new_end_byte: start_byte + change.text.len(),
+                start_position,
+                old_end_position,
+                new_end_position: Point::new(new_end_row, new_end_col),
             });
         }
 
@@ -67,6 +68,13 @@ impl Document {
             .await
             .parse(self.content.to_string().as_str(), Some(&self.tree))
             .await;
+    }
+
+    fn read_node(&self, node: &Node) -> String {
+        self.content
+            .byte_slice(node.byte_range())
+            .chunks()
+            .collect()
     }
 }
 
