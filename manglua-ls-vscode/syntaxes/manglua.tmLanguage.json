@@ -490,7 +490,7 @@
           "name": "keyword.control.manglua"
         },
         "2": {
-          "name": "keyword.local.manglua"
+          "name": "keyword.control.manglua"
         },
         "3": {
           "name": "keyword.control.manglua"
@@ -799,7 +799,7 @@
     },
     {
       "match": "\\b(local)\\b",
-      "name": "keyword.local.manglua"
+      "name": "keyword.control.manglua"
     },
     {
       "match": "^\\s*(global)\\b(?!\\s*=)",
