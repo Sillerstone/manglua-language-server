@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd manglua-ls
+cd tree-sitter-manglua
+export PATH="$HOME/.cargo/bin:$PATH"
+tree-sitter generate
+
+cd ../manglua-ls
 cargo build
 
 cd ../manglua-ls-vscode
