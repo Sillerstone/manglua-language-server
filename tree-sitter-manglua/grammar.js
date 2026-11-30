@@ -97,6 +97,7 @@ export default grammar({
                 $.if_statement,
                 $.for_statement,
                 $.declaration,
+                $.compound_assignment_statement
             ),
 
         // retstat ::= return [explist] [';']
@@ -628,5 +629,31 @@ export default grammar({
         _contextual_keyword: (_) => 'global',
 
         _type_annotation: ($) => seq(':', field('type', $.identifier)),
+
+        compound_assignment_statement: ($) => choice(
+            ...[
+                '+=',
+                '-=',
+                '*=',
+                '/=',
+                '//=',
+                '%=',
+                '^=',
+                '..=',
+                '&=',
+                '|=',
+                '<<=',
+                '>>=',
+                '??=',
+            ].map((operator) =>
+                prec.right(
+                    seq(
+                        field('name', $.variable),
+                        field('operator', operator),
+                        field('value', $.expression)
+                    )
+                )
+            )
+        ),
     },
 });
