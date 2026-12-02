@@ -96,7 +96,19 @@
         "named": true
       },
       {
+        "type": "define_statement",
+        "named": true
+      },
+      {
         "type": "do_statement",
+        "named": true
+      },
+      {
+        "type": "else_define_statement",
+        "named": true
+      },
+      {
+        "type": "elseif_define_statement",
         "named": true
       },
       {
@@ -120,11 +132,19 @@
         "named": true
       },
       {
+        "type": "ifdef_statement",
+        "named": true
+      },
+      {
         "type": "label_statement",
         "named": true
       },
       {
         "type": "repeat_statement",
+        "named": true
+      },
+      {
+        "type": "undef_statement",
         "named": true
       },
       {
@@ -534,6 +554,32 @@
     }
   },
   {
+    "type": "define_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "do_statement",
     "named": true,
     "fields": {
@@ -584,6 +630,11 @@
     }
   },
   {
+    "type": "else_define_statement",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "else_statement",
     "named": true,
     "fields": {
@@ -593,6 +644,22 @@
         "types": [
           {
             "type": "block",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "elseif_define_statement",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
             "named": true
           }
         ]
@@ -989,6 +1056,36 @@
     }
   },
   {
+    "type": "ifdef_statement",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "else_define_statement",
+            "named": true
+          },
+          {
+            "type": "elseif_define_statement",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "implicit_variable_declaration",
     "named": true,
     "fields": {
@@ -1266,6 +1363,22 @@
     }
   },
   {
+    "type": "undef_statement",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "variable_declaration",
     "named": true,
     "fields": {},
@@ -1352,6 +1465,50 @@
   },
   {
     "type": "#",
+    "named": false
+  },
+  {
+    "type": "#define",
+    "named": false
+  },
+  {
+    "type": "#elif",
+    "named": false
+  },
+  {
+    "type": "#else",
+    "named": false
+  },
+  {
+    "type": "#elseif",
+    "named": false
+  },
+  {
+    "type": "#end",
+    "named": false
+  },
+  {
+    "type": "#endif",
+    "named": false
+  },
+  {
+    "type": "#if",
+    "named": false
+  },
+  {
+    "type": "#ifdef",
+    "named": false
+  },
+  {
+    "type": "#ifndef",
+    "named": false
+  },
+  {
+    "type": "#ifnot",
+    "named": false
+  },
+  {
+    "type": "#undef",
     "named": false
   },
   {

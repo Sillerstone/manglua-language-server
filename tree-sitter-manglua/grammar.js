@@ -97,7 +97,12 @@ export default grammar({
                 $.if_statement,
                 $.for_statement,
                 $.declaration,
-                $.compound_assignment_statement
+                $.compound_assignment_statement,
+                $.define_statement,
+                $.undef_statement,
+                $.ifdef_statement,
+                $.elseif_define_statement,
+                $.else_define_statement
             ),
 
         // retstat ::= return [explist] [';']
@@ -655,5 +660,47 @@ export default grammar({
                 )
             )
         ),
+
+        define_statement: ($) =>
+            seq(
+                '#define',
+                field('name', $.identifier),
+                optional(field('value', $.expression)),
+                /\r?\n/
+            ),
+
+        undef_statement: ($) =>
+            seq(
+                '#undef',
+                field('name', $.identifier),
+                /\r?\n/
+            ),
+
+        ifdef_statement: ($) =>
+            seq(
+                choice('#ifdef', '#ifndef', '#if', '#ifnot'),
+                field('name', $.identifier),
+                /\r?\n/,
+                optional(field('consequence', /.*/)),
+                repeat(field('alternative', $.elseif_define_statement)),
+                optional(field('alternative', $.else_define_statement)),
+                choice('#endif', '#end'),
+                /\r?\n/
+            ),
+
+        elseif_define_statement: ($) =>
+            seq(
+                choice('#elif', '#elseif'),
+                field('condition', $.expression),
+                /\r?\n/,
+                optional(field('consequence', /.*/)),
+            ),
+
+        else_define_statement: ($) =>
+            seq(
+                '#else',
+                /\r?\n/,
+                optional(field('body', /.*/))
+            ),
     },
 });
